@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thirty seconds of facial movement · Development journey</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1119;--fg:#dfE8ee;--sub:#a4b6c5;--line:#293746;--green:#6fe4c8;--gold:#ffbd62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.72 'Segoe UI',system-ui,sans-serif}
+header{padding:20px max(5vw,20px);border-bottom:1px solid var(--line);color:var(--green);font:600 13px/1.5 Consolas,monospace;letter-spacing:.12em}
+main{display:grid;grid-template-columns:220px minmax(0,870px);gap:clamp(32px,6vw,110px);max-width:1340px;margin:auto;padding:5vw}
+nav{position:sticky;align-self:start;top:24px;max-height:90vh;overflow:auto;font-size:14px;line-height:1.45}
+nav a{display:block;color:var(--sub);padding:10px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+nav a:hover,nav a.active{color:var(--green)}
+article{min-width:0;overflow-wrap:anywhere;padding-bottom:10vh}
+h1,h2,h3{color:#f2f7fa;line-height:1.17;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,4vw,57px);margin:0 0 32px}
+h1+p,small{color:var(--sub);font-size:15px}
+h2{border-top:1px solid var(--line);padding-top:40px;margin:70px 0 28px;font-size:clamp(28px,3vw,38px)}
+h3{margin:42px 0 14px;font-size:24px}
+strong{color:#fff}a{color:var(--green);text-underline-offset:4px}
+pre,code,output,.stat{font-family:Consolas,'Courier New',monospace;font-size:.91em}
+code{color:#c1dcf9}pre{background:#111d29;border-left:2px solid #498b8b;padding:18px;overflow:auto;line-height:1.55}
+pre code{font-size:14px}li{padding:5px 0}
+.scroll{overflow:auto;margin:24px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.48;text-align:left}
+td,th{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:normal}
+th{color:var(--green);background:#101e29}
+.lab{padding:clamp(14px,2.5vw,26px);background:#101b26;border:1px solid #334657;border-radius:9px;margin:36px 0}
+.lab h3{margin:0 0 20px}.lab p{font-size:16px}
+video{display:block;aspect-ratio:16/9;width:100%;background:black;margin:0 0 20px}
+.line,.buttons,#signals{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.line{font-size:15px}output{color:var(--green);font-size:15px}
+.buttons{justify-content:start}button{background:#182a3a;border:1px solid #385068;border-radius:5px;padding:8px 12px;font:inherit;font-size:14px;color:var(--fg);cursor:pointer}
+button:hover,button:focus-visible{background:#244157;color:#fff}
+input[type=range]{display:block;width:100%;margin:12px 0 17px;accent-color:var(--green);cursor:pointer}
+#signals{margin:16px 0 4px}
+.stat b{display:block;font-size:24px}
+.stat{font-size:14px}
+#race{font:14px/1.6 Consolas,monospace}
+.bar{display:flex;height:7px;margin:6px 0 16px;background:#253546}
+.bar i{background:var(--gold)}.bar span{background:var(--green)}
+small{display:block;line-height:1.5;margin-top:12px}
+@media(max-width:920px){main{display:block}nav{position:static;max-height:none;margin-bottom:28px}nav a{display:inline-block;margin-right:12px;font-size:13px}body{font-size:17px}}
+</style></head>
+<body><header>DEVELOPMENT JOURNEY &nbsp; / &nbsp; 13 DEC 2026</header>
+<main><nav aria-label="Sections"></nav><article>@@ARTICLE@@</article></main>
+<script>
+const ranked=@@RANKED@@,shown=@@SHOWN@@;
+const $=id=>document.getElementById(id), headings=[...document.querySelectorAll('article h2')];
+const short=['Brief','Source and clock','Choosing cues','Scoring and rendering','Tools and authors','Failures','Verification','Reproduction'];
+const links=headings.map((h,i)=>{let a=document.createElement('a');a.href='#'+h.id;a.textContent='0'+(i+1)+'  '+short[i];document.querySelector('nav').append(a);return a});
+function highlight(){let i=headings.findLastIndex(h=>h.getBoundingClientRect().top<125);links.forEach((a,j)=>a.classList.toggle('active',i===j))}
+addEventListener('scroll',highlight,{passive:true});highlight();
+const movie=$('movie'),scrub=$('scrub'),weight=$('weight');
+movie.controls=false;
+$('play').onclick=()=>movie.paused?movie.play():movie.pause();
+movie.addEventListener('play',()=>$('play').textContent='Pause');
+movie.addEventListener('pause',()=>$('play').textContent=movie.ended?'Replay':'Play');
+movie.addEventListener('seeked',()=>{if(movie.paused)paint(Math.min(899,Math.floor(movie.currentTime*30)))});
+$('mute').onclick=()=>{movie.muted=!movie.muted;$('mute').textContent=movie.muted?'Unmute':'Mute'};
+$('full').onclick=()=>{if(movie.requestFullscreen)movie.requestFullscreen();else if(movie.webkitEnterFullscreen)movie.webkitEnterFullscreen();else movie.controls=true};
+document.addEventListener('fullscreenchange',()=>{movie.controls=!!document.fullscreenElement});
+movie.onclick=()=>{if(!movie.controls)$('play').click()};
+const labels=['Corner lift','Brow lift','Jaw opening','Lid closure','Lip rounding'],ink=['#ffbd62','#63e1bf','#ff8984','#88b7ff','#c6a0ff'];
+const stats=labels.map((s,j)=>{const el=document.createElement('div');el.className='stat';el.textContent=s;el.style.color=ink[j];const b=document.createElement('b');el.append(b);$('signals').append(el);return b});
+const time=f=>String(Math.floor(f/1800)).padStart(2,'0')+':'+((f%1800)/30).toFixed(3).padStart(6,'0');
+function paint(i){scrub.value=i;$('frame').textContent=i+' / 899   ·   Source '+time(i+642);stats.forEach((b,j)=>b.textContent=shown[i][j])}
+function seek(i){i=Math.max(0,Math.min(899,i));movie.pause();movie.currentTime=(i+.1)/30;paint(i)}
+function tick(){if(!movie.paused){paint(Math.min(899,Math.floor(movie.currentTime*30)));requestAnimationFrame(tick)}}
+movie.addEventListener('play',tick);movie.addEventListener('pause',()=>paint(Math.min(899,Math.floor(movie.currentTime*30))));
+scrub.oninput=()=>seek(+scrub.value);
+document.querySelectorAll('[data-i],[data-d]').forEach(b=>b.onclick=()=>seek(b.dataset.i!==undefined?+b.dataset.i:+scrub.value+Number(b.dataset.d)));
+if(movie.readyState)seek(318);else movie.addEventListener('loadedmetadata',()=>seek(318),{once:true});paint(318);
+function recalc(){
+ const p=+weight.value/100;
+ $('mix').textContent=weight.value+'% range  ·  '+(100-weight.value)+'% motion';
+ const scored=ranked.map(([f,r,m,c])=>[f,p*r*c,(1-p)*m*c]).sort((a,b)=>(b[1]+b[2])-(a[1]+a[2]));
+ let picks=[];for(const row of scored){if(picks.every(x=>Math.abs(x[0]-row[0])>=900))picks.push(row);if(picks.length===3)break}
+ const top=picks[0],max=top[1]+top[2];$('winner').textContent='Winner   '+time(top[0])+' – '+time(top[0]+900)+'   ·   frame '+top[0];
+ $('race').replaceChildren();
+ for(const [f,a,b] of picks){let d=document.createElement('div');d.textContent=time(f)+' – '+time(f+900)+'   /   '+(a+b).toFixed(4);let bar=document.createElement('div');bar.className='bar';const first=document.createElement('i'),second=document.createElement('span');first.style.width=100*a/max+'%';second.style.width=100*b/max+'%';bar.append(first,second);d.append(bar);$('race').append(d)}
+}
+weight.oninput=recalc;document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{weight.value=b.dataset.a;recalc()});recalc();
+</script></body></html>

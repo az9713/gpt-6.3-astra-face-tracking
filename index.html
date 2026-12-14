@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore a 30-second facial movement study with a synchronized landmark mesh, five time series and frame-by-frame playback.">
+<title>Thirty seconds of facial movement</title>
+<style>
+:root{color-scheme:dark;--ink:#eaf2f8;--muted:#a9bac8;--line:#2a3b48;--accent:#77e5ca}
+*{box-sizing:border-box}
+body{margin:0;background:#090f16;color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:22px 4vw 42px}
+header,nav,.marks{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:17px}
+header,footer{font-size:14px;color:var(--muted)}
+header span{font:600 13px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;color:var(--accent)}
+a{color:var(--accent);text-underline-offset:4px}
+nav a{color:var(--ink);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:clamp(26px,4.3vw,48px);line-height:1.1;letter-spacing:-.04em;margin:26px 0 22px;text-wrap:balance}
+video{display:block;width:100%;aspect-ratio:16/9;background:#0b1119;outline:1px solid var(--line);border-radius:6px}
+.marks{margin:15px 0 24px;gap:10px}
+button{border:1px solid var(--line);background:#101c28;border-radius:6px;color:var(--ink);cursor:pointer;padding:9px 13px;font:inherit;font-size:14px}
+button span{font:14px ui-monospace,Consolas,monospace;color:#ffbd62;margin-right:8px}
+button:hover,button:focus-visible{border-color:var(--accent)}
+p{max-width:78ch}footer{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:540px){main{padding:16px}header{gap:9px}.marks{display:grid;grid-template-columns:1fr 1fr;gap:6px}button{font-size:13px;text-align:left;padding:9px 6px}button span{font-size:12px;margin-right:4px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>FACIAL TRACKING / 30 FPS</span><nav><a href="DEVELOPMENT-JOURNEY.html">Development journey</a><a href="https://github.com/az9713/gpt-6.3-astra-face-tracking">Source code</a></nav></header>
+<h1>Thirty seconds of facial movement</h1>
+<video id="film" src="output/tracked.mp4" controls playsinline preload="auto" aria-label="Bijan Bowen's camera view beside a moving face mesh and five synchronized traces"><a href="output/tracked.mp4">Open the MP4</a></video>
+<div class="marks" role="group" aria-label="Play from a movement">
+<button data-frame="318"><span>10.60</span>Smile</button>
+<button data-frame="375"><span>12.50</span>Brows draw in</button>
+<button data-frame="405"><span>13.50</span>One eye narrows</button>
+<button data-frame="856"><span>28.53</span>Jaw opens</button>
+</div>
+<p>Watch the change from a smile to a squint. The mesh shows which eye narrows. The blue trace averages both eyes. Each trace has its own scale within this clip.</p>
+<nav><a href="DEVELOPMENT-JOURNEY.html#player">Step through 900 frames</a><a href="DEVELOPMENT-JOURNEY.html#lab">Change the scoring weights</a><a href="output/tracked.mp4" download>Download MP4</a></nav>
+<footer>Footage and audio from <a href="https://www.youtube.com/watch?v=V8bwQmNM1Y8&amp;t=21s">Bijan Bowen</a>, 00:21.400–00:51.400. Visualization inspired by <a href="https://www.youtube.com/watch?v=SRUtyfs-cD8&amp;t=420s">Creator Magic</a>.</footer>
+</main>
+<script>
+const film=document.querySelector('#film');
+for(const button of document.querySelectorAll('[data-frame]')){
+  button.addEventListener('click',()=>{
+    film.currentTime=Number(button.dataset.frame)/30;
+    film.play().catch(()=>film.focus());
+  });
+}
+</script>
+</body></html>

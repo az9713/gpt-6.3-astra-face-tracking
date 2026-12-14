@@ -1,0 +1,6 @@
+# Windows x64, Python 3.13.5. FFmpeg and FFprobe must also be on PATH.
+mediapipe==1.4.0
+numpy==2.2.6
+opencv-contrib-python==4.13.0.92
+Pillow==11.0.0
+Markdown==3.8.2

@@ -1,0 +1,12 @@
+0 Downward glance
+30 Eyes forward
+120 Eyes closed
+195 Teeth visible
+318 Broad smile
+375 Brows drawn in
+405 One eye narrowed
+465 Lips together
+525 Brows lifted
+661 Rounded lips
+825 Side glance
+856 Jaw open

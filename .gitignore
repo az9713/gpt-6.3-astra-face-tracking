@@ -1,0 +1,21 @@
+# Only the explicitly requested tracked render may enter version control.
+/work/
+/output/*
+!/output/tracked.mp4
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.mp4
+!/output/tracked.mp4
+*.mkv
+*.webm
+*.mov
+*.npz
+*.task
+*.csv
+*.jpg
+*.png
+*.wav
+*.m4a
+*.part
