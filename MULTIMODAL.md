@@ -1,10 +1,20 @@
+# GPT-6.3 Astra · Multimodal Emotion Analysis
+
+**Development journey · Phase 2 · 13 December 2026**<br>
+**Brief** · “in addition to facing tracking, i want you to add emotion analysis. for example, label bijan as surprised, disappointed etc.”<br>
+**Render** · [output/multimodal.mp4](output/multimodal.mp4) · 1280 × 1000 · 30 fps · 900 frames · stereo
+
+[Compare the readings](#what-changed-in-those-thirty-seconds) · [Follow the rules](#how-the-three-readings-are-produced) · [Inspect the data](#audit-the-published-results) · [Rebuild the analysis](#reproduce-the-published-analysis)
+
+The question here is **how a delivery might sound and look to an observer**. The code measures movements and acoustic features. I reviewed the speech and wrote the rules that turn those measurements into proposed readings. The study has no independent labels for the speaker’s feelings.
+
 ## How a raised brow became a question
 
 Pause at **27.70 seconds**. Try the picture first, with the sound muted. Bijan raises his eyebrows and opens his mouth. On the original face display, both movements are near the top of their respective scales somewhere in this passage. Surprise seems plausible.
 
 Now turn the sound up. The voice jumps in pitch, which initially makes that reading more attractive. Then rewind to **25.60**. Listen for a short aside, a gap and the beginning of a thought about how people responded. The speaker is getting a sentence going again. The same brow lift could be punctuation. Our combined reading is **Emphatic**, and you can hear why you might disagree.
 
-[Open the interactive comparison](https://az9713.github.io/gpt-6.3-astra-face-tracking/DEVELOPMENT-JOURNEY.html#multimodal) · [Play the second movie](output/multimodal.mp4) · [Inspect the data](multimodal/analysis.json)
+[Open the interactive comparison](https://az9713.github.io/gpt-6.3-astra-multimodal-emotion-analysis/DEVELOPMENT-JOURNEY.html#multimodal) · [Play the second movie](output/multimodal.mp4) · [Inspect the data](multimodal/analysis.json)
 
 The first experiment asked which 30 seconds had the most facial movement under a stated rule. The follow-up asks how our interpretation changes as we recover the sound and the surrounding words. I kept the exact same excerpt of [Bijan Bowen’s video](https://www.youtube.com/watch?v=V8bwQmNM1Y8&t=21s). Choosing a fresh excerpt for each comparison would have changed the evidence along with the method.
 
@@ -34,7 +44,13 @@ I divided the clip into **17 passages**. Each has three readings. The first uses
 
 Adding voice changed **8 of 17** readings. Adding the reviewed context changed **12 of 17** from the voice stage. The first and last readings differed in **11 of 17**, covering **575 frames** or **19.17 seconds**. A change can cancel out. At 10.03 seconds the path is Amused → Animated → Amused. These counts measure disagreement between three sets of rules. There is no accuracy score here.
 
-The final distribution was Focused (4), Amused (2), Skeptical (2), Emphatic (2), Wry (1), Neutral (1) and Unclear (5). The last category covers an obstructed face, an anecdote with ambiguous delivery, a smile crossing a topic change, articulation during technical speech and a sentence cut short.
+The final distribution was Focused (4), Amused (2), Skeptical (2), Emphatic (2), Wry (1), Neutral (1) and Unclear (5). The five Unclear passages span 256 frames, or **8.53 seconds**. They cover an obstructed face, an anecdote with ambiguous delivery, a smile crossing a topic change, articulation during technical speech and a sentence cut short. All five count toward the 11 changes. The other six changes switch between named readings.
+
+### How to read the player
+
+Choose **Pitch jump**. The video pauses at clip frame 831, which corresponds to source frame 1473 or 49.10 seconds in the original recording. The cursor crosses five facial traces and two audio traces. The figures beneath the slider refer to that instant. Use the arrow keys on the slider to step one frame at a time.
+
+The comparison alongside the movie applies to the **entire passage** containing that frame. In the selector, choose the interval starting at 26.83 seconds, then play through the final cut. Watch when the caption changes. It stays in place through gaps in voicing because the rule sees the whole sentence fragment. The standalone MP4 carries the final reading. The interactive page exposes the two intermediate readings as well.
 
 ### Why so few of the proposed emotions?
 
@@ -73,7 +89,9 @@ Pitch answers how quickly a periodic component repeats. Level describes the stre
 
 ### Words, pauses and the limits of transcription
 
-I ran [faster-whisper](https://github.com/SYSTRAN/faster-whisper) locally with the English base model, CTranslate2 CPU inference, int8 computation, four threads, beam size 5, temperature zero and word timestamps. A previously cached model had missing files. I used a complete [base.en snapshot](https://huggingface.co/Systran/faster-whisper-base.en) for the actual run. Its model.bin SHA-256 was `2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef`.
+I ran [faster-whisper](https://github.com/SYSTRAN/faster-whisper) locally with the English base model, CTranslate2 CPU inference, int8 computation, four threads, beam size 5, temperature zero and word timestamps. I used a complete [base.en snapshot](https://huggingface.co/Systran/faster-whisper-base.en) for the actual run. Its model.bin SHA-256 was `2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef`.
+
+The first speech model cache had broken file links. Loading the cached model failed with `huggingface_hub.errors.LocalEntryNotFoundError`. Using the complete English base model let me run the pass locally. Repeating that pass is optional because the repository includes the timestamps. I did not record a separate compute cost or a reliable end-to-end runtime for Phase 2.
 
 The result was 110 estimated word intervals. I count each word once by putting its midpoint in the passage containing that instant. Words per second is the count divided by the **full passage duration**, including pauses. A group of eight words in 42 frames gives 8 × 30 / 42 = 5.71 words per second. This is a rough pace measure. Moving a boundary across just one word can make a big difference for a short segment.
 
@@ -183,9 +201,55 @@ Move the final boundary earlier and the last passage borrows a few frames from t
 
 A stronger experiment would freeze the thresholds and measure a fresh, consented recording. Have separate reviewers examine silent video, audio with words obscured, transcript alone and the full clip, in randomized order. Let them abstain and identify quoted speech. Report agreement, abstention rate and disagreements by category on held-out speakers. Ask speakers separately for their own description if the research question concerns felt emotion. Agreement among viewers measures perceived expression.
 
+## Audit the published results
+
+The [analysis file](multimodal/analysis.json) separates measurements from interpretations. Use the following map to follow a frame from the movie into the data.
+
+| Fields | Meaning |
+|---|---|
+| `frames`, `fps`, `sourceStart` | Clip length in frames, frames per second and first source frame. All array indices start at zero. |
+| `pitch[i]`, `level[i]`, `median` | Frame pitch in Hz or null, frame level in dBFS and the clip’s median usable pitch in Hz. |
+| `wordTimes` | Pairs of estimated start and end times in clip seconds. The underlying words stay local. |
+| `phrases[j].start`, `end` | First included and first excluded frame. The next passage starts at the previous end. |
+| `mean`, `peak` | Five values per passage in order of corner lift, brow lift, jaw opening, lid closure and lip rounding. |
+| `hz`, `semitones`, `db`, `voiced` | Passage pitch median, shift from the clip median, level median and number of frames with pitch. |
+| `words`, `pace`, `delivery` | Word count, words per second and the rule-generated voice description. |
+| `act`, `visible`, `context`, `limit` | Reviewed speech act, visual observation, paraphrase and reason for caution. The rules use the act code. The prose helps the reader inspect it. |
+| `readings`, `early`, `late` | Each list contains face, face plus voice and combined readings in that order. The latter two lists repeat the calculation after shifting the boundaries. |
+
+This check runs from the repository root using only Python’s standard library. It reads the published numbers without running any models or changing files.
+
+```python
+import json
+from pathlib import Path
+from statistics import median
+
+data = json.loads(Path("multimodal/analysis.json").read_text(encoding="utf-8"))
+rows = data["phrases"]
+assert [i for r in rows for i in range(r["start"], r["end"])] == list(range(data["frames"]))
+changed = [r for r in rows if r["readings"][0] != r["readings"][2]]
+unclear = [r for r in rows if r["readings"][2] == "Unclear"]
+for group in (changed, unclear):
+    frames = sum(r["end"] - r["start"] for r in group)
+    print(len(group), frames, round(frames / data["fps"], 2))
+
+i = 831
+row = next(r for r in rows if r["start"] <= i < r["end"])
+pitch = data["pitch"][row["start"]:row["end"]]
+voiced = [v for v in pitch if v is not None]
+print(data["pitch"][i], median(voiced), len(voiced), len(pitch))
+print(row["readings"])
+```
+
+The first two lines of output should be `11 575 19.17` and `5 256 8.53`. They count passages, frames and seconds. The third line should be `232.5 225.2 15 53`. The last should show Surprised, Surprised and Emphatic. This audits the summaries stored in the file. The full rebuild below also checks the underlying sound and the embedded reader data.
+
+### How to challenge a decision
+
+Find the `restart` row in [analyze.py](multimodal/analyze.py). In a scratch copy, change just its act code to `unclassified`, leaving its starting frame, the waveform and every facial value untouched. Run `python multimodal/analyze.py` and inspect the three readings for frame 805. No context rule matches that code, so the last reading stays Surprised. The change isolates the effect of one editorial decision. The existing MP4 and reader still show the original run until rebuilt. The reference checks deliberately reject the altered result.
+
 ## Reproduce the published analysis
 
-Start in a clean copy of the repository. The following commands overwrite the derived files. The original tracking MP4 and first reader already contain the inputs. The public path needs Python, the packages below, FFmpeg and FFprobe on PATH and a Segoe UI or DejaVu Sans font. I used Python 3.13.5, NumPy 2.2.6, praat-parselmouth 0.4.7, Pillow 11.0.0, Markdown 3.8.2 and FFmpeg 7.1.1. Different font metrics and encoder versions can change the output bytes.
+Start in a clean copy of the repository. The following commands overwrite the derived files. Keep the original tracking MP4, the existing HTML reader and the JSON file. They supply the audio, the rounded face traces and the word timestamps respectively. The public path needs Python, the packages below, FFmpeg and FFprobe on PATH and a Segoe UI or DejaVu Sans font. I used Python 3.13.5, NumPy 2.2.6, praat-parselmouth 0.4.7, Pillow 11.0.0, Markdown 3.8.2 and FFmpeg 7.1.1. Different font metrics and encoder versions can change the output bytes.
 
 ```powershell
 python -m pip install -r multimodal/requirements.txt

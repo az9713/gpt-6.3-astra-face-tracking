@@ -46,12 +46,19 @@ def compact(obj):
     return json.dumps(obj,separators=(',',':'),allow_nan=False).replace('<',r'\u003c')
 notes=markdown.markdown(Path('MULTIMODAL.md').read_text(encoding='utf8'),
     extensions=['tables','fenced_code','toc','sane_lists'])
+# The page already has a panel title. Keep chapter jumps inside the offline reader.
+notes=notes.split('</h1>',1)[-1]
 notes=notes.replace('<table>','<div class="scroll"><table>').replace('</table>','</table></div>')
 data=json.loads(Path('multimodal/analysis.json').read_text(encoding='utf8'))
 multi=Path('journey/multi.html').read_text(encoding='utf8')
 multi=multi.replace('@@NOTES@@',notes).replace('@@PHASE2@@',compact(data))
 page=template.replace('@@ARTICLE@@',body).replace('@@MULTI@@',multi)
 page=page.replace('@@RANKED@@',compact(ranked)).replace('@@SHOWN@@',compact(display))
+chapter8=re.search(r'<h2 id="([^"]+)">8\.',body)[1]
+page=page.replace('href="DEVELOPMENT-JOURNEY.md#8-where-things-stand--running-it-yourself"',f'href="#{chapter8}"')
+page=page.replace('href="MULTIMODAL.md#','href="#').replace('href="MULTIMODAL.md"','href="#multi-method"')
+page=page.replace('href="https://az9713.github.io/gpt-6.3-astra-multimodal-emotion-analysis/DEVELOPMENT-JOURNEY.html#','href="#')
+page=page.replace('href="DEVELOPMENT-JOURNEY.html#','href="#')
 dest.write_text(page,encoding='utf-8')
 if public:
     raise SystemExit(0)

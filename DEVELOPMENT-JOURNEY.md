@@ -1,12 +1,12 @@
-# Development Journey — “Thirty seconds of facial movement” from a YouTube URL to a moving mesh
+# Multimodal Emotion Analysis · Phase 1 from a YouTube URL to a moving mesh
 
 **Date** · 2026-12-13<br>
 **Brief** · “Run the prompt in README.txt”<br>
-**Deliverable** · [GPT-6.3 Astra face tracking](https://github.com/az9713/gpt-6.3-astra-face-tracking)<br>
-**Final render** · [output/tracked.mp4](output/tracked.mp4) · 1280 × 720 · 30 fps · 30.000 seconds · stereo<br>
+**Deliverable** · [GPT-6.3 Astra · Multimodal Emotion Analysis](https://github.com/az9713/gpt-6.3-astra-multimodal-emotion-analysis)<br>
+**Phase 1 render** · [output/tracked.mp4](output/tracked.mp4) · 1280 × 720 · 30 fps · 30.000 seconds · stereo<br>
 **Reading options** · [Markdown](DEVELOPMENT-JOURNEY.md) · [Interactive edition for a local checkout](DEVELOPMENT-JOURNEY.html)
 
-**Phase 2** · [Compare face, voice and words](DEVELOPMENT-JOURNEY.html#multimodal) · [Read the multimodal analysis](MULTIMODAL.md)
+**Phase 2** · [Compare face, voice and words](https://az9713.github.io/gpt-6.3-astra-multimodal-emotion-analysis/DEVELOPMENT-JOURNEY.html#multimodal) · [Read the multimodal analysis](MULTIMODAL.md)
 
 Start at **10.600 seconds in the render**. Bijan is smiling. His eyebrows draw together at 12.500. One eye narrows at 13.500. In less than three seconds you can see why a single number for “how much is his face moving?” would have been inadequate. You can also see a flaw in our solution. The mesh shows which eye narrowed. The blue line has already thrown that distinction away.
 
@@ -515,9 +515,11 @@ E17325B35EFEF902A9CE3FD53AA9E459B1D943969E07D1D414D5221D141DCF7C  output/tracked
 
 ### 8.1 What is public and what stays local
 
-The [repository](https://github.com/az9713/gpt-6.3-astra-face-tracking) contains the [tracked MP4](output/tracked.mp4), original project code, the request in [README.txt](README.txt), the 12 offsets in [picks.txt](picks.txt), a [quick start](README.md), and this account. The HTML edition includes numerical data for the two interactive examples and plays the same relative MP4. Open the [interactive edition on GitHub Pages](https://az9713.github.io/gpt-6.3-astra-face-tracking/DEVELOPMENT-JOURNEY.html) or open `DEVELOPMENT-JOURNEY.html` locally. The README uses a GitHub video attachment for inline playback.
+The [repository](https://github.com/az9713/gpt-6.3-astra-multimodal-emotion-analysis) contains two annotated movies. [Phase 1](output/tracked.mp4) shows facial tracking. [Phase 2](output/multimodal.mp4) adds voice traces and interpretations of 17 passages. Both share the same frame numbers and soundtrack. The [multimodal chapter](MULTIMODAL.md) documents the additional measurements, reviewed speech acts, decision rules and timing tests. Its [public rebuild](MULTIMODAL.md#reproduce-the-published-analysis) starts from the published Phase 1 movie and reader.
 
-The published movie includes Bijan Bowen's identifiable face and the original soundtrack. The project does not claim rights to that media. I found no affirmative reuse license in the metadata or description I checked. Attribution and a 30-second duration do not guarantee permission. The [U.S. Copyright Office](https://www.copyright.gov/fair-use/) explains why fair use turns on the particular purpose, nature, amount and market effect of the use. Public distribution and private analysis deserve separate consideration. No permission from the source rights holders was verified in this session.
+The [interactive edition](https://az9713.github.io/gpt-6.3-astra-multimodal-emotion-analysis/DEVELOPMENT-JOURNEY.html) works on GitHub Pages and offline in a complete checkout. The [README](README.md) links to both players and embeds the tracking movie using a GitHub attachment. The [original request](README.txt) and [12 offsets](picks.txt) document the first experiment.
+
+Both published movies include Bijan Bowen's identifiable face and the original soundtrack. The project does not claim rights to that media. I found no affirmative reuse license in the metadata or description I checked. Attribution and a 30-second duration do not guarantee permission. The [U.S. Copyright Office](https://www.copyright.gov/fair-use/) explains why fair use turns on the particular purpose, nature, amount and market effect of the use. Public distribution and private analysis deserve separate consideration. No permission from the source rights holders was verified in this session.
 
 The local folder has more material. `work/` contains both media inputs, the model, libraries, surveys, candidate sheets, logs or intermediates where retained, `track.csv`, `ranked.csv`, `detail_642.npz` and the decoded check image. The individual full frames, face crops, `output/bijan.mp4`, `output/expressions.jpg`, `output/index.csv`, `output/cues.csv` and `output/selection.md` remain local. Only the two annotated movies are published under `output/`.
 
@@ -527,7 +529,7 @@ The original prompt stays intact. [notes.py](notes.py) produces a local summary 
 
 ### 8.2 Reproduce this exact case in a scratch checkout
 
-Playback of the existing demonstration requires no model or installation. Rebuilding requires the correct input file and permission to use it. **Use a separate checkout.** The original build scripts overwrite named outputs, including the tracked MP4. Do not run the export steps in the only copy of a movie you need to preserve.
+Playback of the existing demonstration requires no model or installation. Rebuilding Phase 1 requires the correct input file and permission to use it. **Use a separate checkout.** The original build scripts overwrite named outputs, including the tracked MP4. Do not run the export steps in the only copy of a movie you need to preserve.
 
 These commands assume 64-bit Windows, Python 3.13, FFmpeg with libx264 and AAC, FFprobe, and the Segoe UI and Consolas fonts used in [playback.py](playback.py). Start in the repository root. The first block obtains the public model asset, not a YouTube recording.
 

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thirty seconds of facial movement · Development journey</title>
+<title>Multimodal Emotion Analysis · Development journey</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1119;--fg:#dfE8ee;--sub:#a4b6c5;--line:#293746;--green:#6fe4c8;--gold:#ffbd62}
 *{box-sizing:border-box}
@@ -49,18 +49,18 @@ html{scroll-padding-top:85px}
 nav{top:82px;max-height:calc(100vh - 100px)}
 @media(max-width:540px){#chapters button{font-size:14px;padding:8px}}
 </style></head>
-<body><header>DEVELOPMENT JOURNEY &nbsp; / &nbsp; 13 DEC 2026</header>
+<body><header>GPT-6.3 ASTRA &nbsp; / &nbsp; DEVELOPMENT JOURNEY</header>
 <div id="chapters" role="tablist" aria-label="Development journey">
   <button id="tab-face" aria-selected="true" role="tab" aria-controls="tracking">Face tracking</button>
   <button id="tab-multi" aria-selected="false" role="tab" tabindex="-1" aria-controls="multimodal">Multimodal analysis</button>
 </div>
-<main role="tabpanel" id="tracking" aria-labelledby="tab-face"><nav aria-label="Sections"></nav><article><h1 id="development-journey-thirty-seconds-of-facial-movement-from-a-youtube-url-to-a-moving-mesh">Development Journey — “Thirty seconds of facial movement” from a YouTube URL to a moving mesh</h1>
+<main role="tabpanel" id="tracking" aria-labelledby="tab-face"><nav aria-label="Sections"></nav><article><h1 id="multimodal-emotion-analysis-phase-1-from-a-youtube-url-to-a-moving-mesh">Multimodal Emotion Analysis · Phase 1 from a YouTube URL to a moving mesh</h1>
 <p><strong>Date</strong> · 2026-12-13<br>
 <strong>Brief</strong> · “Run the prompt in README.txt”<br>
-<strong>Deliverable</strong> · <a href="https://github.com/az9713/gpt-6.3-astra-face-tracking">GPT-6.3 Astra face tracking</a><br>
-<strong>Final render</strong> · <a href="output/tracked.mp4">output/tracked.mp4</a> · 1280 × 720 · 30 fps · 30.000 seconds · stereo<br>
+<strong>Deliverable</strong> · <a href="https://github.com/az9713/gpt-6.3-astra-multimodal-emotion-analysis">GPT-6.3 Astra · Multimodal Emotion Analysis</a><br>
+<strong>Phase 1 render</strong> · <a href="output/tracked.mp4">output/tracked.mp4</a> · 1280 × 720 · 30 fps · 30.000 seconds · stereo<br>
 <strong>Reading options</strong> · <a href="DEVELOPMENT-JOURNEY.md">Markdown</a> · <a href="DEVELOPMENT-JOURNEY.html">Interactive edition for a local checkout</a></p>
-<p><strong>Phase 2</strong> · <a href="DEVELOPMENT-JOURNEY.html#multimodal">Compare face, voice and words</a> · <a href="MULTIMODAL.md">Read the multimodal analysis</a></p>
+<p><strong>Phase 2</strong> · <a href="#multimodal">Compare face, voice and words</a> · <a href="#multi-method">Read the multimodal analysis</a></p>
 <p>Start at <strong>10.600 seconds in the render</strong>. Bijan is smiling. His eyebrows draw together at 12.500. One eye narrows at 13.500. In less than three seconds you can see why a single number for “how much is his face moving?” would have been inadequate. You can also see a flaw in our solution. The mesh shows which eye narrowed. The blue line has already thrown that distinction away.</p>
 <p>This is the story of how we made that trade. I wrote it from the build conversation, the scripts, the saved arrays, the rendered files and a fresh audit. I distinguish checks performed during the build from tests added while writing this account. The first build had no Git history. The files can establish what ran. They cannot tell us that every number was the best possible choice.</p>
 <section class="lab" id="player">
@@ -704,13 +704,14 @@ E17325B35EFEF902A9CE3FD53AA9E459B1D943969E07D1D414D5221D141DCF7C  output/tracked
 </code></pre>
 <h2 id="8-where-things-stand-running-it-yourself">8. Where things stand — running it yourself</h2>
 <h3 id="81-what-is-public-and-what-stays-local">8.1 What is public and what stays local</h3>
-<p>The <a href="https://github.com/az9713/gpt-6.3-astra-face-tracking">repository</a> contains the <a href="output/tracked.mp4">tracked MP4</a>, original project code, the request in <a href="README.txt">README.txt</a>, the 12 offsets in <a href="picks.txt">picks.txt</a>, a <a href="README.md">quick start</a>, and this account. The HTML edition includes numerical data for the two interactive examples and plays the same relative MP4. Open the <a href="https://az9713.github.io/gpt-6.3-astra-face-tracking/DEVELOPMENT-JOURNEY.html">interactive edition on GitHub Pages</a> or open <code>DEVELOPMENT-JOURNEY.html</code> locally. The README uses a GitHub video attachment for inline playback.</p>
-<p>The published movie includes Bijan Bowen's identifiable face and the original soundtrack. The project does not claim rights to that media. I found no affirmative reuse license in the metadata or description I checked. Attribution and a 30-second duration do not guarantee permission. The <a href="https://www.copyright.gov/fair-use/">U.S. Copyright Office</a> explains why fair use turns on the particular purpose, nature, amount and market effect of the use. Public distribution and private analysis deserve separate consideration. No permission from the source rights holders was verified in this session.</p>
+<p>The <a href="https://github.com/az9713/gpt-6.3-astra-multimodal-emotion-analysis">repository</a> contains two annotated movies. <a href="output/tracked.mp4">Phase 1</a> shows facial tracking. <a href="output/multimodal.mp4">Phase 2</a> adds voice traces and interpretations of 17 passages. Both share the same frame numbers and soundtrack. The <a href="#multi-method">multimodal chapter</a> documents the additional measurements, reviewed speech acts, decision rules and timing tests. Its <a href="#reproduce-the-published-analysis">public rebuild</a> starts from the published Phase 1 movie and reader.</p>
+<p>The <a href="https://az9713.github.io/gpt-6.3-astra-multimodal-emotion-analysis/DEVELOPMENT-JOURNEY.html">interactive edition</a> works on GitHub Pages and offline in a complete checkout. The <a href="README.md">README</a> links to both players and embeds the tracking movie using a GitHub attachment. The <a href="README.txt">original request</a> and <a href="picks.txt">12 offsets</a> document the first experiment.</p>
+<p>Both published movies include Bijan Bowen's identifiable face and the original soundtrack. The project does not claim rights to that media. I found no affirmative reuse license in the metadata or description I checked. Attribution and a 30-second duration do not guarantee permission. The <a href="https://www.copyright.gov/fair-use/">U.S. Copyright Office</a> explains why fair use turns on the particular purpose, nature, amount and market effect of the use. Public distribution and private analysis deserve separate consideration. No permission from the source rights holders was verified in this session.</p>
 <p>The local folder has more material. <code>work/</code> contains both media inputs, the model, libraries, surveys, candidate sheets, logs or intermediates where retained, <code>track.csv</code>, <code>ranked.csv</code>, <code>detail_642.npz</code> and the decoded check image. The individual full frames, face crops, <code>output/bijan.mp4</code>, <code>output/expressions.jpg</code>, <code>output/index.csv</code>, <code>output/cues.csv</code> and <code>output/selection.md</code> remain local. Only the two annotated movies are published under <code>output/</code>.</p>
 <p>The folder initially returned <code>fatal: not a git repository (or any of the parent directories): .git</code>. I initialized a main branch, set a repository-local GitHub noreply identity and wrote the exclusions before staging anything. I used an explicit file list for publication. The <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files-on-github">GitHub file-size limit</a> would have rejected the full source in an ordinary Git push. Source media was never required in the public history.</p>
 <p>The original prompt stays intact. <a href="notes.py">notes.py</a> produces a local summary after the analysis. The hand-written sensitivity and occlusion paragraphs in the original local notes were added afterward. Rerunning that generator overwrites its local Markdown and does not recreate those additions. This account preserves both findings. No separate handoff, model memory or private transcript is needed to read it.</p>
 <h3 id="82-reproduce-this-exact-case-in-a-scratch-checkout">8.2 Reproduce this exact case in a scratch checkout</h3>
-<p>Playback of the existing demonstration requires no model or installation. Rebuilding requires the correct input file and permission to use it. <strong>Use a separate checkout.</strong> The original build scripts overwrite named outputs, including the tracked MP4. Do not run the export steps in the only copy of a movie you need to preserve.</p>
+<p>Playback of the existing demonstration requires no model or installation. Rebuilding Phase 1 requires the correct input file and permission to use it. <strong>Use a separate checkout.</strong> The original build scripts overwrite named outputs, including the tracked MP4. Do not run the export steps in the only copy of a movie you need to preserve.</p>
 <p>These commands assume 64-bit Windows, Python 3.13, FFmpeg with libx264 and AAC, FFprobe, and the Segoe UI and Consolas fonts used in <a href="playback.py">playback.py</a>. Start in the repository root. The first block obtains the public model asset, not a YouTube recording.</p>
 <pre><code class="language-powershell">python -m venv .venv
 $python = '.\.venv\Scripts\python.exe'
@@ -787,6 +788,7 @@ Get-Content work/ranked.csv -TotalCount 5
 @media(max-width:890px){.stage{grid-template-columns:minmax(0,1fr)}#multimodal{padding-top:22px}#phase-read{padding:16px}.stage{gap:12px}}
 </style>
 <section role="tabpanel" aria-labelledby="tab-multi" id="multimodal" hidden>
+<p class="kicker">Multimodal Emotion Analysis · Phase 2</p>
 <h1>What changes when we hear the words?</h1>
 <p class="lead">Compare the face, the voice and the spoken context in the same 30 seconds. The labels describe possible readings of a performance. Only the speaker knows how he felt.</p>
 <div class="stage">
@@ -804,7 +806,7 @@ Get-Content work/ranked.csv -TotalCount 5
 <h3>Compare the evidence</h3>
 <div class="layer">Face only <b id="r0"></b></div>
 <div class="layer">Add voice <b id="r1"></b></div>
-<div class="layer">Add words <b id="r2"></b></div>
+<div class="layer">Add context <b id="r2"></b></div>
 <dl>
 <dt>Visible movement</dt><dd id="m-face"></dd>
 <dt>Voice over this interval</dt><dd id="m-voice"></dd>
@@ -814,10 +816,16 @@ Get-Content work/ranked.csv -TotalCount 5
 <div id="moments"><label for="moment">Inspect an interval</label><select id="moment"></select></div>
 </aside></div>
 <div class="resources"><a href="output/multimodal.mp4" download>Download the video</a><a href="multimodal/analysis.json" download>Measurements and readings</a><a href="#multi-method">How we built it</a><a href="#player">Original frame study</a></div>
-<article id="multi-notes"><div id="multi-method"><h2 id="how-a-raised-brow-became-a-question">How a raised brow became a question</h2>
+<article id="multi-notes"><div id="multi-method">
+<p><strong>Development journey · Phase 2 · 13 December 2026</strong><br>
+<strong>Brief</strong> · “in addition to facing tracking, i want you to add emotion analysis. for example, label bijan as surprised, disappointed etc.”<br>
+<strong>Render</strong> · <a href="output/multimodal.mp4">output/multimodal.mp4</a> · 1280 × 1000 · 30 fps · 900 frames · stereo</p>
+<p><a href="#what-changed-in-those-thirty-seconds">Compare the readings</a> · <a href="#how-the-three-readings-are-produced">Follow the rules</a> · <a href="#audit-the-published-results">Inspect the data</a> · <a href="#reproduce-the-published-analysis">Rebuild the analysis</a></p>
+<p>The question here is <strong>how a delivery might sound and look to an observer</strong>. The code measures movements and acoustic features. I reviewed the speech and wrote the rules that turn those measurements into proposed readings. The study has no independent labels for the speaker’s feelings.</p>
+<h2 id="how-a-raised-brow-became-a-question">How a raised brow became a question</h2>
 <p>Pause at <strong>27.70 seconds</strong>. Try the picture first, with the sound muted. Bijan raises his eyebrows and opens his mouth. On the original face display, both movements are near the top of their respective scales somewhere in this passage. Surprise seems plausible.</p>
 <p>Now turn the sound up. The voice jumps in pitch, which initially makes that reading more attractive. Then rewind to <strong>25.60</strong>. Listen for a short aside, a gap and the beginning of a thought about how people responded. The speaker is getting a sentence going again. The same brow lift could be punctuation. Our combined reading is <strong>Emphatic</strong>, and you can hear why you might disagree.</p>
-<p><a href="https://az9713.github.io/gpt-6.3-astra-face-tracking/DEVELOPMENT-JOURNEY.html#multimodal">Open the interactive comparison</a> · <a href="output/multimodal.mp4">Play the second movie</a> · <a href="multimodal/analysis.json">Inspect the data</a></p>
+<p><a href="#multimodal">Open the interactive comparison</a> · <a href="output/multimodal.mp4">Play the second movie</a> · <a href="multimodal/analysis.json">Inspect the data</a></p>
 <p>The first experiment asked which 30 seconds had the most facial movement under a stated rule. The follow-up asks how our interpretation changes as we recover the sound and the surrounding words. I kept the exact same excerpt of <a href="https://www.youtube.com/watch?v=V8bwQmNM1Y8&amp;t=21s">Bijan Bowen’s video</a>. Choosing a fresh excerpt for each comparison would have changed the evidence along with the method.</p>
 <h2 id="what-changed-in-those-thirty-seconds">What changed in those thirty seconds?</h2>
 <p>I divided the clip into <strong>17 passages</strong>. Each has three readings. The first uses facial motion. The second adds pitch, recording level, the fraction of frames with measurable pitch and approximate speech rate. The third also uses an annotation of what the speaker is doing with his words and any visible obstruction. Read down each column to follow the performance. Read across a row to see what changes the interpretation.</p>
@@ -954,7 +962,10 @@ Get-Content work/ranked.csv -TotalCount 5
 </tbody>
 </table></div>
 <p>Adding voice changed <strong>8 of 17</strong> readings. Adding the reviewed context changed <strong>12 of 17</strong> from the voice stage. The first and last readings differed in <strong>11 of 17</strong>, covering <strong>575 frames</strong> or <strong>19.17 seconds</strong>. A change can cancel out. At 10.03 seconds the path is Amused → Animated → Amused. These counts measure disagreement between three sets of rules. There is no accuracy score here.</p>
-<p>The final distribution was Focused (4), Amused (2), Skeptical (2), Emphatic (2), Wry (1), Neutral (1) and Unclear (5). The last category covers an obstructed face, an anecdote with ambiguous delivery, a smile crossing a topic change, articulation during technical speech and a sentence cut short.</p>
+<p>The final distribution was Focused (4), Amused (2), Skeptical (2), Emphatic (2), Wry (1), Neutral (1) and Unclear (5). The five Unclear passages span 256 frames, or <strong>8.53 seconds</strong>. They cover an obstructed face, an anecdote with ambiguous delivery, a smile crossing a topic change, articulation during technical speech and a sentence cut short. All five count toward the 11 changes. The other six changes switch between named readings.</p>
+<h3 id="how-to-read-the-player">How to read the player</h3>
+<p>Choose <strong>Pitch jump</strong>. The video pauses at clip frame 831, which corresponds to source frame 1473 or 49.10 seconds in the original recording. The cursor crosses five facial traces and two audio traces. The figures beneath the slider refer to that instant. Use the arrow keys on the slider to step one frame at a time.</p>
+<p>The comparison alongside the movie applies to the <strong>entire passage</strong> containing that frame. In the selector, choose the interval starting at 26.83 seconds, then play through the final cut. Watch when the caption changes. It stays in place through gaps in voicing because the rule sees the whole sentence fragment. The standalone MP4 carries the final reading. The interactive page exposes the two intermediate readings as well.</p>
 <h3 id="why-so-few-of-the-proposed-emotions">Why so few of the proposed emotions?</h3>
 <p>The design list included amused, delighted, excited, pleased, surprised, curious, puzzled, skeptical, disappointed, frustrated, concerned, startled, focused and neutral. That list was a brainstorming aid. I implemented only distinctions that I could explain for this performance, and added delivery words such as <strong>wry</strong> and <strong>emphatic</strong>. Animated and Subdued appear in the intermediate pass. A new clip would need a different review.</p>
 <p>Take disappointment. A lower pitch and a glance down could accompany reading a note. A statement about an expectation followed by an adverse outcome would give a reviewer something more specific to examine. I found insufficient evidence here to build a disappointment rule. <strong>Surprised</strong> appears four times in the face column and disappears in the last. That is a consequence of these rules, and tells us nothing certain about what Bijan experienced.</p>
@@ -977,7 +988,8 @@ Get-Content work/ranked.csv -TotalCount 5
 </ol>
 <p>Pitch answers how quickly a periodic component repeats. Level describes the strength of the recorded waveform. The speaker can resume in a high register after a long pause and still have a low median level over the entire passage. This is exactly what happens near the end.</p>
 <h3 id="words-pauses-and-the-limits-of-transcription">Words, pauses and the limits of transcription</h3>
-<p>I ran <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> locally with the English base model, CTranslate2 CPU inference, int8 computation, four threads, beam size 5, temperature zero and word timestamps. A previously cached model had missing files. I used a complete <a href="https://huggingface.co/Systran/faster-whisper-base.en">base.en snapshot</a> for the actual run. Its model.bin SHA-256 was <code>2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef</code>.</p>
+<p>I ran <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> locally with the English base model, CTranslate2 CPU inference, int8 computation, four threads, beam size 5, temperature zero and word timestamps. I used a complete <a href="https://huggingface.co/Systran/faster-whisper-base.en">base.en snapshot</a> for the actual run. Its model.bin SHA-256 was <code>2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef</code>.</p>
+<p>The first speech model cache had broken file links. Loading the cached model failed with <code>huggingface_hub.errors.LocalEntryNotFoundError</code>. Using the complete English base model let me run the pass locally. Repeating that pass is optional because the repository includes the timestamps. I did not record a separate compute cost or a reliable end-to-end runtime for Phase 2.</p>
 <p>The result was 110 estimated word intervals. I count each word once by putting its midpoint in the passage containing that instant. Words per second is the count divided by the <strong>full passage duration</strong>, including pauses. A group of eight words in 42 frames gives 8 × 30 / 42 = 5.71 words per second. This is a rough pace measure. Moving a boundary across just one word can make a big difference for a short segment.</p>
 <p>The recognizer stretched a short linking word across roughly 26.76–27.54 seconds. At 27.30 seconds the recorded level is about −60 dBFS and pitch is missing. At frame 824, about 27.47 seconds, pitch returns at 221 Hz and the level is −14.6 dBFS. The acoustic trace is more useful here for locating the return of voicing. A word timestamp alone cannot tell us that the person was continuously speaking.</p>
 <p>I reviewed the speech and picture together to choose passage boundaries and write short paraphrases. The transcription model supplied timings. I supplied the distinction between imagining a critic, describing a personal experience, softening a word choice and starting a sentence again. Those annotations are explicit inputs in <code>PHRASES</code>. The public JSON keeps timing pairs, paraphrases, measurements and rules’ outputs. The local word-by-word text and model files stay outside Git.</p>
@@ -1098,7 +1110,7 @@ Get-Content work/ranked.csv -TotalCount 5
 <h3 id="590-seconds-smiling-through-someone-elses-objection">5.90 seconds · Smiling through someone else’s objection</h3>
 <p>In frames 157–198, corner lift averages 56.6 and brow lift averages 16.2. The facial pass selects Amused. Pitch is 148.8 Hz, about 1.3 semitones below the reference. The low-brow, lower-pitch rule selects Skeptical. The crucial information is grammatical. He is acting out a reaction he might have had before seeing the model. Assigning that skepticism to his present opinion would reverse the point of the anecdote.</p>
 <h3 id="1060-seconds-a-smile-during-a-gap">10.60 seconds · A smile during a gap</h3>
-<p>The interval from frame 301 up to 345 has mean corner lift 76.5. Only 14 of 44 frames supply pitch. Those frames have a median of 227 Hz, enough to move the voice rule to Animated. The sustained smile spans the transition out of the imagined criticism. The reviewed reading returns to Amused. The original <a href="DEVELOPMENT-JOURNEY.html#player">frame study</a> shows the same smile in more detail.</p>
+<p>The interval from frame 301 up to 345 has mean corner lift 76.5. Only 14 of 44 frames supply pitch. Those frames have a median of 227 Hz, enough to move the voice rule to Animated. The sustained smile spans the transition out of the imagined criticism. The reviewed reading returns to Amused. The original <a href="#player">frame study</a> shows the same smile in more detail.</p>
 <h3 id="1350-seconds-a-correction-in-mid-thought">13.50 seconds · A correction in mid-thought</h3>
 <p>Between frames 391 and 424 the average lid closure is 78 and corner lift is 55. The first two passes give Skeptical. He is softening the word he just used about his own experience. The Wry reading describes how that correction comes across. A blink or ordinary speech emphasis remains possible. No acoustic feature by itself supplies the concept of a self-correction.</p>
 <h3 id="2770-seconds-the-arithmetic-behind-the-restart">27.70 seconds · The arithmetic behind the restart</h3>
@@ -1179,8 +1191,80 @@ Get-Content work/ranked.csv -TotalCount 5
 </table></div>
 <p>Move the final boundary earlier and the last passage borrows a few frames from the brow raise. Its first two readings change from Neutral / Neutral to Surprised / Emphatic. The final label stays Unclear because the sentence is still cut off. This illustrates why stability can be misleading. A fixed editorial rule can make an answer stable by construction.</p>
 <p>A stronger experiment would freeze the thresholds and measure a fresh, consented recording. Have separate reviewers examine silent video, audio with words obscured, transcript alone and the full clip, in randomized order. Let them abstain and identify quoted speech. Report agreement, abstention rate and disagreements by category on held-out speakers. Ask speakers separately for their own description if the research question concerns felt emotion. Agreement among viewers measures perceived expression.</p>
+<h2 id="audit-the-published-results">Audit the published results</h2>
+<p>The <a href="multimodal/analysis.json">analysis file</a> separates measurements from interpretations. Use the following map to follow a frame from the movie into the data.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>frames</code>, <code>fps</code>, <code>sourceStart</code></td>
+<td>Clip length in frames, frames per second and first source frame. All array indices start at zero.</td>
+</tr>
+<tr>
+<td><code>pitch[i]</code>, <code>level[i]</code>, <code>median</code></td>
+<td>Frame pitch in Hz or null, frame level in dBFS and the clip’s median usable pitch in Hz.</td>
+</tr>
+<tr>
+<td><code>wordTimes</code></td>
+<td>Pairs of estimated start and end times in clip seconds. The underlying words stay local.</td>
+</tr>
+<tr>
+<td><code>phrases[j].start</code>, <code>end</code></td>
+<td>First included and first excluded frame. The next passage starts at the previous end.</td>
+</tr>
+<tr>
+<td><code>mean</code>, <code>peak</code></td>
+<td>Five values per passage in order of corner lift, brow lift, jaw opening, lid closure and lip rounding.</td>
+</tr>
+<tr>
+<td><code>hz</code>, <code>semitones</code>, <code>db</code>, <code>voiced</code></td>
+<td>Passage pitch median, shift from the clip median, level median and number of frames with pitch.</td>
+</tr>
+<tr>
+<td><code>words</code>, <code>pace</code>, <code>delivery</code></td>
+<td>Word count, words per second and the rule-generated voice description.</td>
+</tr>
+<tr>
+<td><code>act</code>, <code>visible</code>, <code>context</code>, <code>limit</code></td>
+<td>Reviewed speech act, visual observation, paraphrase and reason for caution. The rules use the act code. The prose helps the reader inspect it.</td>
+</tr>
+<tr>
+<td><code>readings</code>, <code>early</code>, <code>late</code></td>
+<td>Each list contains face, face plus voice and combined readings in that order. The latter two lists repeat the calculation after shifting the boundaries.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This check runs from the repository root using only Python’s standard library. It reads the published numbers without running any models or changing files.</p>
+<pre><code class="language-python">import json
+from pathlib import Path
+from statistics import median
+
+data = json.loads(Path(&quot;multimodal/analysis.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+rows = data[&quot;phrases&quot;]
+assert [i for r in rows for i in range(r[&quot;start&quot;], r[&quot;end&quot;])] == list(range(data[&quot;frames&quot;]))
+changed = [r for r in rows if r[&quot;readings&quot;][0] != r[&quot;readings&quot;][2]]
+unclear = [r for r in rows if r[&quot;readings&quot;][2] == &quot;Unclear&quot;]
+for group in (changed, unclear):
+    frames = sum(r[&quot;end&quot;] - r[&quot;start&quot;] for r in group)
+    print(len(group), frames, round(frames / data[&quot;fps&quot;], 2))
+
+i = 831
+row = next(r for r in rows if r[&quot;start&quot;] &lt;= i &lt; r[&quot;end&quot;])
+pitch = data[&quot;pitch&quot;][row[&quot;start&quot;]:row[&quot;end&quot;]]
+voiced = [v for v in pitch if v is not None]
+print(data[&quot;pitch&quot;][i], median(voiced), len(voiced), len(pitch))
+print(row[&quot;readings&quot;])
+</code></pre>
+<p>The first two lines of output should be <code>11 575 19.17</code> and <code>5 256 8.53</code>. They count passages, frames and seconds. The third line should be <code>232.5 225.2 15 53</code>. The last should show Surprised, Surprised and Emphatic. This audits the summaries stored in the file. The full rebuild below also checks the underlying sound and the embedded reader data.</p>
+<h3 id="how-to-challenge-a-decision">How to challenge a decision</h3>
+<p>Find the <code>restart</code> row in <a href="multimodal/analyze.py">analyze.py</a>. In a scratch copy, change just its act code to <code>unclassified</code>, leaving its starting frame, the waveform and every facial value untouched. Run <code>python multimodal/analyze.py</code> and inspect the three readings for frame 805. No context rule matches that code, so the last reading stays Surprised. The change isolates the effect of one editorial decision. The existing MP4 and reader still show the original run until rebuilt. The reference checks deliberately reject the altered result.</p>
 <h2 id="reproduce-the-published-analysis">Reproduce the published analysis</h2>
-<p>Start in a clean copy of the repository. The following commands overwrite the derived files. The original tracking MP4 and first reader already contain the inputs. The public path needs Python, the packages below, FFmpeg and FFprobe on PATH and a Segoe UI or DejaVu Sans font. I used Python 3.13.5, NumPy 2.2.6, praat-parselmouth 0.4.7, Pillow 11.0.0, Markdown 3.8.2 and FFmpeg 7.1.1. Different font metrics and encoder versions can change the output bytes.</p>
+<p>Start in a clean copy of the repository. The following commands overwrite the derived files. Keep the original tracking MP4, the existing HTML reader and the JSON file. They supply the audio, the rounded face traces and the word timestamps respectively. The public path needs Python, the packages below, FFmpeg and FFprobe on PATH and a Segoe UI or DejaVu Sans font. I used Python 3.13.5, NumPy 2.2.6, praat-parselmouth 0.4.7, Pillow 11.0.0, Markdown 3.8.2 and FFmpeg 7.1.1. Different font metrics and encoder versions can change the output bytes.</p>
 <pre><code class="language-powershell">python -m pip install -r multimodal/requirements.txt
 python multimodal/analyze.py
 python multimodal/render.py
@@ -1193,7 +1277,7 @@ python multimodal/check.py
 python multimodal/signals.py --transcribe base.en
 python multimodal/analyze.py --fresh
 </code></pre>
-<p>A changed model or decoder can shift word timings and cause the reference checks to fail. Compare the timing pairs before interpreting a changed label. The fresh pass still uses the reviewed speech acts. For a different URL, follow the <a href="DEVELOPMENT-JOURNEY.md#8-where-things-stand--running-it-yourself">source workflow</a> with authorized media, rebuild the clock, recheck the pitch range, separate speakers where necessary and review the new speech acts. Copying these 17 annotations onto another speaker would tell the story of the wrong video.</p>
+<p>A changed model or decoder can shift word timings and cause the reference checks to fail. Compare the timing pairs before interpreting a changed label. The fresh pass still uses the reviewed speech acts. For a different URL, follow the <a href="#8-where-things-stand-running-it-yourself">source workflow</a> with authorized media, rebuild the clock, recheck the pitch range, separate speakers where necessary and review the new speech acts. Copying these 17 annotations onto another speaker would tell the story of the wrong video.</p>
 <p>The two visualizations use the same credited excerpt from <a href="https://www.youtube.com/watch?v=V8bwQmNM1Y8&amp;t=21s">Bijan Bowen</a>. <a href="https://www.youtube.com/watch?v=SRUtyfs-cD8&amp;t=420s">Creator Magic</a> inspired the original tracking display. Rights in the source recording remain with the rights holders.</p></div></article>
 </section>
 <script>
