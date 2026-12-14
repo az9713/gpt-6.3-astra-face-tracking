@@ -1,10 +1,22 @@
-"""Render the same journey as a local, dependency-free HTML reader. Run from root."""
-import json
+"""Build the two-tab reader. Use --public to reuse the published Phase 1 arrays."""
+import argparse, json, re
 from pathlib import Path
 import markdown
 from audit import audit
 
-rows,shown=audit()
+cli=argparse.ArgumentParser(description=__doc__)
+cli.add_argument('--public',action='store_true')
+public=cli.parse_args().public
+dest=Path('DEVELOPMENT-JOURNEY.html')
+if public:
+    old=dest.read_text(encoding='utf8')
+    match=re.search(r'const ranked=(\[.*?\]),shown=(\[\[.*?\]\]);',old)
+    ranked,display=map(json.loads,match.groups())
+else:
+    rows,shown=audit()
+    ranked=[[int(r['start_frame']),r['range_index'],r['motion_index'],r['coverage']] for r in rows]
+    display=(100*shown).round().astype(int).tolist()
+assert len(ranked)==8431 and len(display)==900
 body=markdown.markdown(Path('DEVELOPMENT-JOURNEY.md').read_text(encoding='utf-8'),
     extensions=['tables','fenced_code','toc','sane_lists'])
 player="""<section class="lab" id="player">
@@ -30,9 +42,19 @@ body=body.replace('<!-- PLAYER -->',player).replace('<!-- WEIGHTS -->',weight)
 assert 'id="movie"' in body and 'id="weight"' in body
 body=body.replace('<table>','<div class="scroll"><table>').replace('</table>','</table></div>')
 template=Path('journey/template.html').read_text(encoding='utf-8')
-ranked=[[int(r['start_frame']),r['range_index'],r['motion_index'],r['coverage']] for r in rows]
-page=template.replace('@@ARTICLE@@',body).replace('@@RANKED@@',json.dumps(ranked,separators=(',',':'))).replace('@@SHOWN@@',json.dumps((100*shown).round().astype(int).tolist(),separators=(',',':')))
-Path('DEVELOPMENT-JOURNEY.html').write_text(page,encoding='utf-8')
+def compact(obj):
+    return json.dumps(obj,separators=(',',':'),allow_nan=False).replace('<',r'\u003c')
+notes=markdown.markdown(Path('MULTIMODAL.md').read_text(encoding='utf8'),
+    extensions=['tables','fenced_code','toc','sane_lists'])
+notes=notes.replace('<table>','<div class="scroll"><table>').replace('</table>','</table></div>')
+data=json.loads(Path('multimodal/analysis.json').read_text(encoding='utf8'))
+multi=Path('journey/multi.html').read_text(encoding='utf8')
+multi=multi.replace('@@NOTES@@',notes).replace('@@PHASE2@@',compact(data))
+page=template.replace('@@ARTICLE@@',body).replace('@@MULTI@@',multi)
+page=page.replace('@@RANKED@@',compact(ranked)).replace('@@SHOWN@@',compact(display))
+dest.write_text(page,encoding='utf-8')
+if public:
+    raise SystemExit(0)
 
 # A static chart for GitHub. No source photo, tracking geometry or external fonts.
 svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" width="1120" height="400" role="img" aria-labelledby="title desc">',

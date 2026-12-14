@@ -8,6 +8,14 @@ Which 30 seconds in a 33-minute video show the most facial change? This experime
 
 **Try it at 10.600 seconds.** Watch the smile, the brows drawing together at 12.500, then one eye narrowing at 13.500. The mesh preserves left and right. The blue trace averages them. The values describe visible movement on a clip-relative scale. They cannot tell us what the presenter felt.
 
+## Phase 2 · What changes when we hear the words?
+
+[**Play the multimodal analysis**](https://az9713.github.io/gpt-6.3-astra-face-tracking/DEVELOPMENT-JOURNEY.html#multimodal) · [Read the method](MULTIMODAL.md) · [Get the second MP4](https://az9713.github.io/gpt-6.3-astra-face-tracking/output/multimodal.mp4)
+
+At **27.70 seconds**, raised brows and a pitch jump suggest surprise. Listen to the pause and the sentence restart. Emphasis becomes another plausible reading. The new tab lets you compare the face alone, then add voice, then reviewed speech context across **17 passages**. The combined reading differs from the first in 11 passages. Five remain unclear.
+
+The pitch, recording level and word timing come from the audio. The passage descriptions and interpretation rules were written for this clip. The [measurements and labels](multimodal/analysis.json) describe possible readings of the delivery. They cannot establish the speaker’s emotional state.
+
 ## Explore the experiment
 
 [![Five traces from the selected interval. Open the interactive weighting experiment.](journey/traces.svg)](https://az9713.github.io/gpt-6.3-astra-face-tracking/DEVELOPMENT-JOURNEY.html#lab)
@@ -28,6 +36,7 @@ The original selection is **00:21.400–00:51.400**. Increasing the weight on mo
 | Remeasure at 30 fps | [detail.py](detail.py) | Projected landmarks and five cues per frame |
 | Draw and encode | [playback.py](playback.py), [export.py](export.py) | Annotated and clean movies, individual pictures, contact sheet |
 | Check the result | [verify.py](verify.py), [score audit](journey/audit.py), [media audit](journey/check_media.py) | Timing, ranking, pixel correspondence and audio alignment |
+| Combine face, voice and words | [signals](multimodal/signals.py), [rules](multimodal/analyze.py), [render](multimodal/render.py), [checks](multimodal/check.py) | Pitch, audio level, pace and three readings per passage |
 
 Codex coordinated the build. GPT-6.3 Astra wrote the clean export and contact-sheet code and reviewed the candidates. Google’s [MediaPipe Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker) performed inference locally. Python, NumPy, OpenCV, Pillow and FFmpeg handled the analysis and render. The five cue definitions, scoring weights and display are specific to this project.
 

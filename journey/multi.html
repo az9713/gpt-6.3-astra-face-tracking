@@ -1,0 +1,130 @@
+<style>
+#multimodal{max-width:1360px;margin:0 auto;padding:32px 4vw 10vh}
+#multimodal h1{margin:0 0 12px;font-size:clamp(29px,4vw,47px)}
+#multimodal .lead{margin:0 0 24px;max-width:79ch;color:#bdccdc;font-size:17px}
+.stage{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(315px,1fr);gap:24px;align-items:start}
+#combined{aspect-ratio:32/25;margin:0;border:1px solid var(--line);border-radius:8px}
+#combined:fullscreen{aspect-ratio:auto;object-fit:contain}
+#multi-time{font:15px Consolas,monospace;color:var(--green)}
+#multimodal .buttons{margin:12px 0}
+#multimodal .kicker{font:600 13px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--green);margin:0}
+#phase-read{background:#101c29;border-radius:8px;padding:20px;border:1px solid var(--line);font-size:16px;line-height:1.45}
+#phase-read h3{font-size:25px;margin:8px 0 14px}
+#phase-read dl{margin:10px 0 0}
+#phase-read dt{color:var(--sub);font-size:14px}
+#phase-read dd{margin:1px 0 12px}
+#phase-read .layer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0}
+#phase-read .layer b{color:var(--green)}
+#phase-read #r2{color:var(--gold)}
+#phase-read .why{color:#cfdeed;margin:8px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+#moments{margin-top:14px}
+#moments select{width:100%;max-width:100%;padding:10px;font:inherit;font-size:16px;background:#142435;color:var(--fg);border:1px solid #3d576d;border-radius:4px}
+#moments label{display:block;color:var(--sub);font-size:14px;margin-bottom:4px}
+#multi-notes{max-width:875px;margin:40px auto 0}
+#multi-notes h2{margin-top:46px;padding-top:25px}
+#multi-play{background:var(--green);color:#081622;font-weight:700;min-width:77px}
+#multimodal .chart-caption{font-size:14px;color:var(--sub)}
+#multimodal .resources{font-size:16px;display:flex;gap:12px 20px;flex-wrap:wrap;margin:20px 0}
+@media(max-width:890px){.stage{grid-template-columns:minmax(0,1fr)}#multimodal{padding-top:22px}#phase-read{padding:16px}.stage{gap:12px}}
+</style>
+<section role="tabpanel" aria-labelledby="tab-multi" id="multimodal" hidden>
+<h1>What changes when we hear the words?</h1>
+<p class="lead">Compare the face, the voice and the spoken context in the same 30 seconds. The labels describe possible readings of a performance. Only the speaker knows how he felt.</p>
+<div class="stage">
+<div>
+<video id="combined" src="output/multimodal.mp4" controls playsinline preload="auto" aria-label="Facial tracking with synchronized pitch, level and interpretation"></video>
+<div class="buttons"><button id="multi-play">Play</button><button id="multi-sound">Mute</button><button id="multi-expand">Full screen</button><output id="multi-time"></output></div>
+<input type="range" id="multi-frame" aria-label="Frame of multimodal analysis" min="0" max="899" step="1" value="0">
+<div class="buttons" id="examples">
+<button data-jump="177">Acted doubt</button><button data-jump="318">Smile</button><button data-jump="405">Self-correction</button><button data-jump="831">Pitch jump</button>
+</div>
+<div class="chart-caption"><output id="instant"></output><br>Mint shows pitch in Hz. Gaps mark frames without a reliable pitch estimate. Violet shows recording level in dBFS. The playhead follows all seven traces.</div>
+</div>
+<aside id="phase-read">
+<p class="kicker" id="multi-segment"></p>
+<h3>Compare the evidence</h3>
+<div class="layer">Face only <b id="r0"></b></div>
+<div class="layer">Add voice <b id="r1"></b></div>
+<div class="layer">Add words <b id="r2"></b></div>
+<dl>
+<dt>Visible movement</dt><dd id="m-face"></dd>
+<dt>Voice over this interval</dt><dd id="m-voice"></dd>
+<dt>Speech context · reviewed paraphrase</dt><dd id="m-context"></dd>
+</dl>
+<p class="why" id="m-limit"></p>
+<div id="moments"><label for="moment">Inspect an interval</label><select id="moment"></select></div>
+</aside></div>
+<div class="resources"><a href="output/multimodal.mp4" download>Download the video</a><a href="multimodal/analysis.json" download>Measurements and readings</a><a href="#multi-method">How we built it</a><a href="#player">Original frame study</a></div>
+<article id="multi-notes"><div id="multi-method">@@NOTES@@</div></article>
+</section>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const data=@@PHASE2@@;
+const el=id=>document.getElementById(id);
+const movie=el('combined'),position=el('multi-frame'),choices=el('moment');
+const tabs=[el('tab-face'),el('tab-multi')],panels=[el('tracking'),el('multimodal')];
+function route(){
+  const target=el(location.hash.slice(1));
+  const next=target&&panels[1].contains(target)?1:0;
+  tabs.forEach((t,i)=>{t.setAttribute('aria-selected',String(i===next));t.tabIndex=i===next?0:-1;panels[i].hidden=i!==next});
+  if(next)el('movie').pause();else movie.pause();
+  if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+}
+function choose(i){
+  const hash='#'+panels[i].id;
+  if(location.hash!==hash)location.hash=hash;else route();
+}
+tabs.forEach((t,i)=>{
+  t.onclick=()=>choose(i);
+  t.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    const j=e.key==='Home'?0:e.key==='End'?1:1-i;
+    choose(j);tabs[j].focus();
+  }
+});
+addEventListener('hashchange',route);
+const sec=f=>(f/30).toFixed(2);
+const intervals=data.phrases;
+intervals.forEach((p,i)=>choices.add(new Option(sec(p.start)+' s  /  '+p.act+'  ·  '+p.readings[2],i)));
+let last=-1;
+function update(f){
+  f=Math.max(0,Math.min(899,f));
+  el('multi-time').textContent=sec(f)+' / 30.00 s';
+  const hz=data.pitch[f];
+  el('instant').textContent='Frame '+f+' · '+(hz===null?'No pitch estimate':hz.toFixed(1)+' Hz')+' · '+data.level[f].toFixed(1)+' dBFS';
+  position.value=f;
+  const j=intervals.findIndex(p=>f<p.end);
+  if(j===last)return;
+  last=j;
+  const p=intervals[j];
+  choices.value=String(j);
+  el('multi-segment').textContent='Passage '+(j+1)+' / '+intervals.length+'   ·   '+sec(p.start)+'–'+sec(p.end)+' s';
+  p.readings.forEach((r,i)=>el('r'+i).textContent=r);
+  el('m-face').textContent=p.visible;
+  const pitch=p.hz===null?'No pitch':p.hz.toFixed(1)+' Hz ('+(p.semitones>0?'+':'')+p.semitones.toFixed(1)+' semitones)';
+  el('m-voice').textContent=p.delivery+' · '+pitch+' · '+p.db.toFixed(1)+' dBFS · '+p.pace.toFixed(1)+' words/s · '+p.voiced+'/'+(p.end-p.start)+' frames voiced';
+  el('m-context').textContent=p.context;
+  el('m-limit').textContent=p.limit;
+}
+function read(){update(Math.floor(movie.currentTime*30))}
+function seek(f){movie.pause();movie.currentTime=(Number(f)+.1)/30;update(Number(f))}
+function toggle(){if(movie.paused)movie.play().catch(()=>movie.controls=true);else movie.pause()}
+movie.controls=false;
+movie.onclick=()=>{if(!movie.controls)toggle()};
+el('multi-play').onclick=toggle;
+el('multi-sound').onclick=()=>{movie.muted=!movie.muted;el('multi-sound').textContent=movie.muted?'Unmute':'Mute'};
+el('multi-expand').onclick=()=>{if(movie.requestFullscreen)movie.requestFullscreen();else if(movie.webkitEnterFullscreen)movie.webkitEnterFullscreen();else movie.controls=true};
+document.addEventListener('fullscreenchange',()=>movie.controls=document.fullscreenElement===movie);
+position.oninput=()=>seek(position.value);
+choices.onchange=()=>seek(intervals[+choices.value].start);
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>seek(b.dataset.jump));
+let handle;
+function tick(){read();if(!movie.paused)handle=requestAnimationFrame(tick)}
+movie.onplay=()=>{el('multi-play').textContent='Pause';cancelAnimationFrame(handle);tick()};
+movie.onpause=()=>{el('multi-play').textContent=movie.ended?'Replay':'Play';cancelAnimationFrame(handle);read()};
+movie.onseeked=read;
+movie.onended=()=>el('multi-play').textContent='Replay';
+update(0);route();
+});
+</script>

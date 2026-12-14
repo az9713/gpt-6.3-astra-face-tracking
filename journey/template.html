@@ -41,12 +41,24 @@ input[type=range]{display:block;width:100%;margin:12px 0 17px;accent-color:var(-
 .bar i{background:var(--gold)}.bar span{background:var(--green)}
 small{display:block;line-height:1.5;margin-top:12px}
 @media(max-width:920px){main{display:block}nav{position:static;max-height:none;margin-bottom:28px}nav a{display:inline-block;margin-right:12px;font-size:13px}body{font-size:17px}}
+[hidden]{display:none!important}
+#chapters{display:flex;gap:8px;justify-content:center;padding:10px;background:#0b1119f7;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
+#chapters button{border-color:transparent;background:none;font-weight:600;color:var(--sub);font-size:16px}
+#chapters [aria-selected=true]{background:#163633;color:var(--green);border-color:#347468}
+html{scroll-padding-top:85px}
+nav{top:82px;max-height:calc(100vh - 100px)}
+@media(max-width:540px){#chapters button{font-size:14px;padding:8px}}
 </style></head>
 <body><header>DEVELOPMENT JOURNEY &nbsp; / &nbsp; 13 DEC 2026</header>
-<main><nav aria-label="Sections"></nav><article>@@ARTICLE@@</article></main>
+<div id="chapters" role="tablist" aria-label="Development journey">
+  <button id="tab-face" aria-selected="true" role="tab" aria-controls="tracking">Face tracking</button>
+  <button id="tab-multi" aria-selected="false" role="tab" tabindex="-1" aria-controls="multimodal">Multimodal analysis</button>
+</div>
+<main role="tabpanel" id="tracking" aria-labelledby="tab-face"><nav aria-label="Sections"></nav><article>@@ARTICLE@@</article></main>
+@@MULTI@@
 <script>
 const ranked=@@RANKED@@,shown=@@SHOWN@@;
-const $=id=>document.getElementById(id), headings=[...document.querySelectorAll('article h2')];
+const $=id=>document.getElementById(id), headings=[...document.querySelectorAll('#tracking article h2')];
 const short=['Brief','Source and clock','Choosing cues','Scoring and rendering','Tools and authors','Failures','Verification','Reproduction'];
 const links=headings.map((h,i)=>{let a=document.createElement('a');a.href='#'+h.id;a.textContent='0'+(i+1)+'  '+short[i];document.querySelector('nav').append(a);return a});
 function highlight(){let i=headings.findLastIndex(h=>h.getBoundingClientRect().top<125);links.forEach((a,j)=>a.classList.toggle('active',i===j))}
@@ -59,7 +71,7 @@ movie.addEventListener('pause',()=>$('play').textContent=movie.ended?'Replay':'P
 movie.addEventListener('seeked',()=>{if(movie.paused)paint(Math.min(899,Math.floor(movie.currentTime*30)))});
 $('mute').onclick=()=>{movie.muted=!movie.muted;$('mute').textContent=movie.muted?'Unmute':'Mute'};
 $('full').onclick=()=>{if(movie.requestFullscreen)movie.requestFullscreen();else if(movie.webkitEnterFullscreen)movie.webkitEnterFullscreen();else movie.controls=true};
-document.addEventListener('fullscreenchange',()=>{movie.controls=!!document.fullscreenElement});
+document.addEventListener('fullscreenchange',()=>{movie.controls=document.fullscreenElement===movie});
 movie.onclick=()=>{if(!movie.controls)$('play').click()};
 const labels=['Corner lift','Brow lift','Jaw opening','Lid closure','Lip rounding'],ink=['#ffbd62','#63e1bf','#ff8984','#88b7ff','#c6a0ff'];
 const stats=labels.map((s,j)=>{const el=document.createElement('div');el.className='stat';el.textContent=s;el.style.color=ink[j];const b=document.createElement('b');el.append(b);$('signals').append(el);return b});

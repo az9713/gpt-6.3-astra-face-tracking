@@ -6,6 +6,8 @@
 **Final render** · [output/tracked.mp4](output/tracked.mp4) · 1280 × 720 · 30 fps · 30.000 seconds · stereo<br>
 **Reading options** · [Markdown](DEVELOPMENT-JOURNEY.md) · [Interactive edition for a local checkout](DEVELOPMENT-JOURNEY.html)
 
+**Phase 2** · [Compare face, voice and words](DEVELOPMENT-JOURNEY.html#multimodal) · [Read the multimodal analysis](MULTIMODAL.md)
+
 Start at **10.600 seconds in the render**. Bijan is smiling. His eyebrows draw together at 12.500. One eye narrows at 13.500. In less than three seconds you can see why a single number for “how much is his face moving?” would have been inadequate. You can also see a flaw in our solution. The mesh shows which eye narrowed. The blue line has already thrown that distinction away.
 
 This is the story of how we made that trade. I wrote it from the build conversation, the scripts, the saved arrays, the rendered files and a fresh audit. I distinguish checks performed during the build from tests added while writing this account. The first build had no Git history. The files can establish what ran. They cannot tell us that every number was the best possible choice.
@@ -517,7 +519,7 @@ The [repository](https://github.com/az9713/gpt-6.3-astra-face-tracking) contains
 
 The published movie includes Bijan Bowen's identifiable face and the original soundtrack. The project does not claim rights to that media. I found no affirmative reuse license in the metadata or description I checked. Attribution and a 30-second duration do not guarantee permission. The [U.S. Copyright Office](https://www.copyright.gov/fair-use/) explains why fair use turns on the particular purpose, nature, amount and market effect of the use. Public distribution and private analysis deserve separate consideration. No permission from the source rights holders was verified in this session.
 
-The local folder has more material. `work/` contains both media inputs, the model, libraries, surveys, candidate sheets, logs or intermediates where retained, `track.csv`, `ranked.csv`, `detail_642.npz` and the decoded check image. The individual full frames, face crops, `output/bijan.mp4`, `output/expressions.jpg`, `output/index.csv`, `output/cues.csv` and `output/selection.md` remain local. The public MP4 is the sole exception under `output/`.
+The local folder has more material. `work/` contains both media inputs, the model, libraries, surveys, candidate sheets, logs or intermediates where retained, `track.csv`, `ranked.csv`, `detail_642.npz` and the decoded check image. The individual full frames, face crops, `output/bijan.mp4`, `output/expressions.jpg`, `output/index.csv`, `output/cues.csv` and `output/selection.md` remain local. Only the two annotated movies are published under `output/`.
 
 The folder initially returned `fatal: not a git repository (or any of the parent directories): .git`. I initialized a main branch, set a repository-local GitHub noreply identity and wrote the exclusions before staging anything. I used an explicit file list for publication. The [GitHub file-size limit](https://docs.github.com/en/repositories/working-with-files/managing-large-files-on-github) would have rejected the full source in an ordinary Git push. Source media was never required in the public history.
 

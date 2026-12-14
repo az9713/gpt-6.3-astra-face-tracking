@@ -1,4 +1,4 @@
-# Only the explicitly requested tracked render may enter version control.
+# Only the two published renders belong in version control.
 /work/
 /output/*
 !/output/tracked.mp4
@@ -8,6 +8,7 @@ __pycache__/
 .env*
 *.mp4
 !/output/tracked.mp4
+!/output/multimodal.mp4
 *.mkv
 *.webm
 *.mov

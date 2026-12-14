@@ -1,0 +1,6 @@
+# Python 3.13. FFmpeg and FFprobe must be on PATH.
+numpy==2.2.6
+praat-parselmouth==0.4.7
+Markdown==3.8.2
+Pillow>=11
+# Optional for re-estimating the supplied word boundaries: faster-whisper==1.2.1
