@@ -791,7 +791,7 @@ Get-Content work/ranked.csv -TotalCount 5
 <p class="kicker">Multimodal Emotion Analysis · Phase 2</p>
 <h1>What changes when we hear the words?</h1>
 <p class="lead">Compare the face, the voice and the spoken context in the same 30 seconds. The labels describe possible readings of a performance. Only the speaker knows how he felt.</p>
-<div class="stage">
+<div class="stage" id="watch">
 <div>
 <video id="combined" src="output/multimodal.mp4" controls playsinline preload="auto" aria-label="Facial tracking with synchronized pitch, level and interpretation"></video>
 <div class="buttons"><button id="multi-play">Play</button><button id="multi-sound">Mute</button><button id="multi-expand">Full screen</button><output id="multi-time"></output></div>
@@ -1292,6 +1292,17 @@ function route(){
   tabs.forEach((t,i)=>{t.setAttribute('aria-selected',String(i===next));t.tabIndex=i===next?0:-1;panels[i].hidden=i!==next});
   if(next)el('movie').pause();else movie.pause();
   if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  if(target===el('watch'))playFromLink();
+}
+async function playFromLink(){
+  // A cross-site click may authorize only muted playback in the new tab.
+  try{await movie.play()}
+  catch(error){
+    if(error.name!=='NotAllowedError'||panels[1].hidden)return;
+    movie.muted=true;
+    try{await movie.play()}
+    catch{movie.muted=false;el('multi-play').focus({preventScroll:true})}
+  }
 }
 function choose(i){
   const hash='#'+panels[i].id;
@@ -1336,7 +1347,8 @@ function toggle(){if(movie.paused)movie.play().catch(()=>movie.controls=true);el
 movie.controls=false;
 movie.onclick=()=>{if(!movie.controls)toggle()};
 el('multi-play').onclick=toggle;
-el('multi-sound').onclick=()=>{movie.muted=!movie.muted;el('multi-sound').textContent=movie.muted?'Unmute':'Mute'};
+el('multi-sound').onclick=()=>{movie.muted=!movie.muted};
+movie.onvolumechange=()=>{el('multi-sound').textContent=movie.muted?'Unmute':'Mute'};
 el('multi-expand').onclick=()=>{if(movie.requestFullscreen)movie.requestFullscreen();else if(movie.webkitEnterFullscreen)movie.webkitEnterFullscreen();else movie.controls=true};
 document.addEventListener('fullscreenchange',()=>movie.controls=document.fullscreenElement===movie);
 position.oninput=()=>seek(position.value);

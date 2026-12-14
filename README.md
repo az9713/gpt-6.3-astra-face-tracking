@@ -2,7 +2,9 @@
 
 At **27.70 seconds**, Bijan Bowen raises his brows and his pitch jumps. Does he sound surprised? Replay the preceding pause and listen for the sentence restart. The same movement can read as emphasis.
 
-[**Watch the multimodal comparison**](https://az9713.github.io/gpt-6.3-astra-multimodal-emotion-analysis/DEVELOPMENT-JOURNEY.html#multimodal) · [Download the annotated MP4](https://az9713.github.io/gpt-6.3-astra-multimodal-emotion-analysis/output/multimodal.mp4) · [Read the development journey](https://az9713.github.io/gpt-6.3-astra-multimodal-emotion-analysis/DEVELOPMENT-JOURNEY.html#multi-method)
+[![Play the 30-second comparison of Bijan Bowen’s facial movement, voice and speech context](journey/multimodal-preview.png)](https://az9713.github.io/gpt-6.3-astra-multimodal-emotion-analysis/DEVELOPMENT-JOURNEY.html#watch)
+
+[**Play the 30-second comparison**](https://az9713.github.io/gpt-6.3-astra-multimodal-emotion-analysis/DEVELOPMENT-JOURNEY.html#watch) · [Download the annotated MP4](https://az9713.github.io/gpt-6.3-astra-multimodal-emotion-analysis/output/multimodal.mp4) · [Read the development journey](https://az9713.github.io/gpt-6.3-astra-multimodal-emotion-analysis/DEVELOPMENT-JOURNEY.html#multi-method)
 
 ## Phase 2 · Face, voice and words
 

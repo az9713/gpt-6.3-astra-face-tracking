@@ -17,6 +17,7 @@ __pycache__/
 *.csv
 *.jpg
 *.png
+!/journey/multimodal-preview.png
 *.wav
 *.m4a
 *.part
